@@ -1,0 +1,2642 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人品牌形象站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS Custom Properties
+   ============================================ */
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg-from: #F4F7FA;
+  --color-bg-via: #E4EDF4;
+  --color-bg-to: #D0DFEA;
+  --color-surface: rgba(255, 255, 255, 0.68);
+  --color-surface-hover: rgba(255, 255, 255, 0.85);
+  --color-border: rgba(160, 185, 200, 0.40);
+  --color-text: #152230;
+  --color-text-soft: #3E5A6B;
+  --color-text-muted: #6D8696;
+  --color-accent: #2E7DA6;
+  --color-accent-deep: #1A5C78;
+  --color-accent-soft: #B8D6E8;
+  --color-accent-glow: rgba(46, 125, 166, 0.10);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 1px 2px rgba(21, 34, 48, 0.04), 0 4px 16px rgba(21, 34, 48, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(21, 34, 48, 0.05), 0 12px 32px rgba(21, 34, 48, 0.10);
+  --shadow-modal: 0 0 0 1px rgba(0,0,0,0.06), 0 24px 64px rgba(21, 34, 48, 0.18);
+
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --max-width: 1120px;
+  --nav-height: 64px;
+}
+
+/* ============================================
+   Reset & Base
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: linear-gradient(160deg, var(--color-bg-from) 0%, var(--color-bg-via) 40%, var(--color-bg-to) 85%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Ambient glow orbs */
+body::after {
+  content: '';
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  opacity: 0.5;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 600; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+h3 { font-size: 1.25rem; font-weight: 500; }
+
+p { color: var(--color-text-soft); }
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--color-accent-deep); }
+
+/* ============================================
+   Layout
+   ============================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+section {
+  padding: 100px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  background: var(--color-accent-glow);
+  border-radius: 100px;
+}
+
+/* ============================================
+   Navigation
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  transition: background var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+nav.scrolled {
+  background: rgba(253, 248, 241, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  position: relative;
+  padding: 4px 0;
+  transition: color var(--transition-fast);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--color-accent);
+  transition: width var(--transition-smooth);
+}
+
+.nav-links a:hover { color: var(--color-text); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ============================================
+   Hero Section
+   ============================================ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+}
+
+#hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.hero-text {
+  max-width: 540px;
+}
+
+.hero-text .section-label { margin-bottom: 24px; }
+
+.hero-text h1 {
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.hero-text .hero-tagline {
+  font-size: 1.15rem;
+  color: var(--color-text-soft);
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.hero-text .hero-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary {
+  background: var(--color-text);
+  color: #F4F7FA;
+}
+.btn-primary:hover {
+  background: var(--color-accent-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(26, 92, 120, 0.25);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+.btn-ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-glow);
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-avatar-wrap {
+  position: relative;
+  width: clamp(240px, 30vw, 340px);
+  height: clamp(240px, 30vw, 340px);
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-card-hover);
+  background: linear-gradient(135deg, #C8DFEE 0%, #A8CDE0 50%, #8AB8D0 100%);
+}
+
+/* Decorative ring behind avatar */
+.hero-avatar-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-accent-soft);
+  z-index: 1;
+  animation: rotate-slow 40s linear infinite;
+}
+
+.hero-avatar-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 65%);
+  z-index: 0;
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   About Section
+   ============================================ */
+#about {
+  padding-top: 80px;
+  padding-bottom: 100px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-side {
+  position: sticky;
+  top: calc(var(--nav-height) + 40px);
+}
+
+.about-side h2 { margin-bottom: 12px; }
+
+.about-details {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+}
+
+.about-detail-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--color-accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.about-main p {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.highlight-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-smooth);
+}
+
+.highlight-card:hover {
+  background: var(--color-surface-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.highlight-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.highlight-label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* ============================================
+   Portfolio Section
+   ============================================ */
+#portfolio { padding-top: 80px; }
+
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.portfolio-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-smooth);
+  cursor: pointer;
+  group: true;
+}
+
+.portfolio-card:hover {
+  background: var(--color-surface-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.portfolio-card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #C8DEE8 0%, #B0CCDD 30%, #98BDD0 60%, #B8D0E0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-card-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+/* Placeholder geometric pattern */
+.portfolio-card-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.15) 40%, rgba(255,255,255,0.15) 60%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.08) 40%, rgba(255,255,255,0.08) 60%, transparent 60%);
+  opacity: 0.6;
+}
+
+.portfolio-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-card-body {
+  padding: 22px 24px;
+}
+
+.portfolio-card-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+.portfolio-card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.portfolio-card-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   Resume Section
+   ============================================ */
+#resume { padding-top: 80px; padding-bottom: 120px; }
+
+.resume-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.resume-info h2 { margin-bottom: 16px; }
+.resume-info p { margin-bottom: 28px; }
+
+.resume-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.resume-pdf-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.resume-pdf-container iframe,
+.resume-pdf-container object {
+  width: 100%;
+  height: 520px;
+  border: none;
+}
+
+.resume-placeholder {
+  text-align: center;
+  padding: 60px 40px;
+}
+
+.resume-placeholder-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.resume-placeholder p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+footer {
+  border-top: 1px solid var(--color-border);
+  padding: 36px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+footer p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Admin FAB
+   ============================================ */
+.admin-fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 200;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: #F4F7FA;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(21, 34, 48, 0.25);
+  transition: all var(--transition-spring);
+}
+
+.admin-fab:hover {
+  transform: scale(1.08);
+  background: var(--color-accent-deep);
+  box-shadow: 0 8px 32px rgba(26, 92, 120, 0.35);
+}
+
+.admin-fab:active { transform: scale(0.95); }
+
+.admin-fab-tooltip {
+  position: absolute;
+  right: 62px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-text);
+  color: #F4F7FA;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.admin-fab:hover .admin-fab-tooltip { opacity: 1; }
+
+/* ============================================
+   Admin Panel Overlay
+   ============================================ */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(15, 25, 35, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+}
+
+.admin-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.admin-panel {
+  background: #F4F7FA;
+  border-radius: var(--radius-xl);
+  width: min(680px, 92vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-modal);
+  position: relative;
+  transform: translateY(24px) scale(0.96);
+  transition: transform var(--transition-spring);
+}
+
+.admin-overlay.active .admin-panel {
+  transform: translateY(0) scale(1);
+}
+
+.admin-panel-header {
+  position: sticky;
+  top: 0; z-index: 10;
+  background: #F4F7FA;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.admin-panel-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.admin-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-soft);
+  transition: all var(--transition-fast);
+}
+
+.admin-close:hover {
+  background: var(--color-text);
+  color: #F4F7FA;
+  border-color: var(--color-text);
+}
+
+.admin-panel-body {
+  padding: 28px;
+}
+
+.admin-section {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.admin-section-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-section-title .icon { font-size: 1rem; }
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group:last-child { margin-bottom: 0; }
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.form-textarea { resize: vertical; min-height: 90px; }
+
+/* Image upload */
+.image-upload-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.image-upload-item {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+  gap: 6px;
+}
+
+.image-upload-item:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-glow);
+}
+
+.image-upload-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: calc(var(--radius-sm) - 2px);
+}
+
+.image-upload-item .upload-icon {
+  font-size: 1.5rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.image-upload-item:hover .upload-icon { color: var(--color-accent); }
+
+.image-upload-item .upload-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.image-upload-item.has-image .upload-icon,
+.image-upload-item.has-image .upload-label {
+  display: none;
+}
+
+.image-upload-item .clear-image {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.image-upload-item.has-image:hover .clear-image { display: flex; }
+
+.admin-panel-footer {
+  position: sticky;
+  bottom: 0;
+  background: #F4F7FA;
+  padding: 18px 28px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.btn-save {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 11px 28px;
+  border-radius: 100px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-save:hover {
+  background: var(--color-accent-deep);
+  box-shadow: 0 4px 16px rgba(26, 92, 120, 0.3);
+}
+
+.btn-reset {
+  background: transparent;
+  color: var(--color-text-soft);
+  padding: 11px 20px;
+  border-radius: 100px;
+  border: 1.5px solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-reset:hover {
+  border-color: #d44;
+  color: #d44;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-text);
+  color: #F4F7FA;
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  z-index: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: all var(--transition-spring);
+  box-shadow: 0 8px 24px rgba(21,34,48,0.3);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   Lightbox (Portfolio Card Detail)
+   ============================================ */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 350;
+  background: rgba(15, 25, 35, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-container {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 94vw);
+  max-height: 92vh;
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lightbox-overlay.active .lightbox-container {
+  transform: translateY(0) scale(1);
+}
+
+.lightbox-media-wrap {
+  width: 100%;
+  max-height: 62vh;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #0a141e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.lightbox-media-wrap video {
+  width: 100%;
+  max-height: 62vh;
+  display: block;
+  object-fit: contain;
+}
+
+.lightbox-media-wrap img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-placeholder {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a3040 0%, #0f2030 50%, #1a3040 100%);
+  color: #6D8696;
+  font-size: 1.1rem;
+}
+
+.lightbox-info {
+  padding: 20px 0 0;
+  color: #e8f0f6;
+}
+
+.lightbox-info .lb-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7BB8D8;
+  margin-bottom: 6px;
+}
+
+.lightbox-info .lb-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.lightbox-info .lb-desc {
+  font-size: 0.95rem;
+  color: #b0c8d8;
+  line-height: 1.8;
+}
+
+/* Close button */
+.lightbox-close {
+  position: absolute;
+  top: -40px;
+  right: -8px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 5;
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #fff;
+}
+
+/* Nav arrows */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 5;
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-nav:hover {
+  background: rgba(0,0,0,0.7);
+  border-color: #fff;
+}
+
+.lightbox-nav.prev { left: 12px; }
+.lightbox-nav.next { right: 12px; }
+
+.lightbox-counter {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Card clickable hint */
+.portfolio-card {
+  cursor: pointer;
+}
+
+.portfolio-card-image::after {
+  content: '查看详情';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(15, 25, 35, 0.5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transition: opacity var(--transition-smooth);
+}
+
+.portfolio-card:hover .portfolio-card-image::after {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .lightbox-nav { width: 34px; height: 34px; font-size: 1rem; }
+  .lightbox-nav.prev { left: 4px; }
+  .lightbox-nav.next { right: 4px; }
+  .lightbox-close { top: -36px; right: 0; }
+  .lightbox-info .lb-title { font-size: 1.2rem; }
+  .lightbox-info .lb-desc { font-size: 0.85rem; }
+}
+
+/* ============================================
+   Scroll Reveal Animations
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(7) { transition-delay: 480ms; opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(8) { transition-delay: 560ms; opacity: 1; transform: translateY(0); }
+
+/* ============================================
+   Responsive: Tablet
+   ============================================ */
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  #hero .container {
+    gap: 40px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-side {
+    position: static;
+  }
+
+  .resume-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ============================================
+   Responsive: Mobile
+   ============================================ */
+@media (max-width: 680px) {
+  .container { padding: 0 18px; }
+
+  section { padding: 64px 0; }
+
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 0.8rem; }
+
+  #hero .container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .hero-text { max-width: 100%; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-avatar-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .portfolio-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-highlights {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .highlight-card { padding: 14px 10px; }
+  .highlight-num { font-size: 1.5rem; }
+
+  .admin-fab {
+    bottom: 20px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+    font-size: 1.1rem;
+  }
+
+  .admin-panel { width: 96vw; max-height: 90vh; border-radius: var(--radius-lg); }
+  .admin-panel-header { padding: 18px 20px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .admin-panel-body { padding: 20px; }
+  .admin-panel-footer { padding: 14px 20px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+
+  .image-upload-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resume-pdf-container iframe,
+  .resume-pdf-container object {
+    height: 360px;
+  }
+}
+
+/* ============================================
+   Password Gate
+   ============================================ */
+.password-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(15, 25, 35, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+}
+
+.password-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.password-dialog {
+  background: #F4F7FA;
+  border-radius: var(--radius-xl);
+  padding: 36px 32px;
+  width: min(400px, 90vw);
+  text-align: center;
+  box-shadow: var(--shadow-modal);
+  transform: translateY(20px);
+  transition: transform var(--transition-spring);
+}
+
+.password-overlay.active .password-dialog {
+  transform: translateY(0);
+}
+
+.password-dialog .pw-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.password-dialog h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.password-dialog .pw-hint {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.password-dialog .pw-input-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.password-dialog .pw-input-wrap input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.password-dialog .pw-input-wrap input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.password-dialog .pw-input-wrap button {
+  padding: 12px 22px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.password-dialog .pw-input-wrap button:hover {
+  background: var(--color-accent-deep);
+}
+
+.password-dialog .pw-error {
+  color: #d44;
+  font-size: 0.78rem;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+.password-dialog .pw-change-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.password-dialog .pw-change-link:hover { color: var(--color-accent); }
+
+.pw-change-section {
+  display: none;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.pw-change-section.show { display: block; }
+
+.pw-change-section .form-group { margin-bottom: 10px; }
+
+.pw-change-section .form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.pw-change-section .pw-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  outline: none;
+}
+
+.pw-change-section .pw-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.btn-pw-change {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--color-text);
+  color: #F4F7FA;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  margin-top: 4px;
+}
+
+.btn-pw-change:hover {
+  background: var(--color-accent-deep);
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     Navigation
+     ============================================ -->
+<nav id="navbar">
+  <div class="container">
+    <a href="#hero" class="nav-logo" data-key="navLogo">D.</a>
+    <ul class="nav-links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#portfolio">作品</a></li>
+      <li><a href="#resume">简历</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================
+     Hero Section
+     ============================================ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-text reveal">
+      <span class="section-label">Creative Portfolio</span>
+      <h1 data-key="heroName">张明远</h1>
+      <p class="hero-tagline" data-key="heroTagline">创意总监 &amp; 视觉设计师</p>
+      <p class="hero-subtitle" data-key="heroSubtitle">专注于品牌策略、数字产品设计与视觉叙事。相信好的设计不仅是美学的表达，更是连接人与价值的桥梁。</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-primary">浏览作品</a>
+        <a href="#about" class="btn btn-ghost">了解更多</a>
+        <button class="btn btn-ghost" id="btnShare" title="复制链接分享">🔗 分享</button>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-avatar-wrap">
+        <img class="hero-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23C8DFEE'/%3E%3Cstop offset='50%25' style='stop-color:%23A8CDE0'/%3E%3Cstop offset='100%25' style='stop-color:%238AB8D0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='170' cy='130' r='75' fill='%239EC4D8'/%3E%3Cellipse cx='170' cy='260' rx='110' ry='80' fill='url(%23g)'/%3E%3C/svg%3E" alt="头像" data-key="heroAvatar" id="heroAvatarImg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     About Section
+     ============================================ -->
+<section id="about">
+  <div class="container">
+    <span class="section-label reveal">About</span>
+    <div class="about-grid">
+      <div class="about-side reveal">
+        <h2 data-key="aboutTitle">关于我</h2>
+        <div class="about-details">
+          <div class="about-detail-item">
+            <div class="about-detail-icon">📍</div>
+            <span data-key="aboutLocation">上海，中国</span>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-icon">💼</div>
+            <span data-key="aboutRole">自由设计师 / 创意顾问</span>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-icon">🎓</div>
+            <span data-key="aboutEdu">中央美术学院 · 视觉传达</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-main">
+        <p class="reveal" data-key="aboutBio1">你好，我是张明远 —— 一名常驻上海的创意总监，拥有超过 8 年的品牌设计与数字产品经验。我的工作横跨品牌策略、交互设计与视觉传达，致力于为每一个项目找到其独特的视觉语言。</p>
+        <p class="reveal" data-key="aboutBio2">曾与多家知名品牌合作，涵盖科技、时尚与文化领域。我相信设计的力量在于它能够超越语言的边界，在人与品牌之间建立真实而持久的情感连接。</p>
+        <div class="about-highlights reveal-stagger">
+          <div class="highlight-card">
+            <div class="highlight-num" data-key="highlightNum1">8+</div>
+            <div class="highlight-label" data-key="highlightLabel1">年经验</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-num" data-key="highlightNum2">120+</div>
+            <div class="highlight-label" data-key="highlightLabel2">完成项目</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-num" data-key="highlightNum3">50+</div>
+            <div class="highlight-label" data-key="highlightLabel3">合作客户</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     Portfolio Section
+     ============================================ -->
+<section id="portfolio">
+  <div class="container">
+    <span class="section-label reveal">Portfolio</span>
+    <div class="portfolio-header reveal">
+      <h2 data-key="portfolioTitle">精选作品</h2>
+      <p style="color:var(--color-text-muted);max-width:360px;" data-key="portfolioDesc">每个项目都是一次独特的探索，以下是我近期最具代表性的作品。</p>
+    </div>
+    <div class="portfolio-grid reveal-stagger" id="portfolioGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     Resume Section
+     ============================================ -->
+<section id="resume">
+  <div class="container">
+    <span class="section-label reveal">Resume</span>
+    <div class="resume-layout">
+      <div class="resume-info reveal">
+        <h2 data-key="resumeTitle">简历</h2>
+        <p data-key="resumeDesc">点击下方按钮下载我的完整简历 PDF，或直接在线预览。如需更多信息，欢迎随时联系。</p>
+        <div class="resume-actions">
+          <a href="#" class="btn btn-primary" id="btnDownloadResume" download="resume.pdf">📄 下载简历</a>
+          <button class="btn btn-ghost" onclick="document.getElementById('resume').scrollIntoView({behavior:'smooth'})" style="display:none;">在线预览</button>
+        </div>
+      </div>
+      <div class="resume-pdf-container reveal" id="resumePdfContainer">
+        <div class="resume-placeholder" id="resumePlaceholder">
+          <div class="resume-placeholder-icon">📋</div>
+          <p>通过后台管理上传 PDF 简历<br>即可在此处在线预览</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     Footer
+     ============================================ -->
+<footer>
+  <div class="container">
+    <p data-key="footerText">&copy; 2026 张明远 · 保留所有权利</p>
+  </div>
+</footer>
+
+<!-- ============================================
+     Password Gate
+     ============================================ -->
+<div class="password-overlay" id="passwordOverlay">
+  <div class="password-dialog">
+    <div class="pw-icon">🔒</div>
+    <h3 id="pwDialogTitle">需要管理员密码</h3>
+    <p class="pw-hint" id="pwHint">请输入密码以进入后台管理</p>
+    <div class="pw-input-wrap">
+      <input type="password" id="pwInput" placeholder="输入密码..." onkeydown="if(event.key==='Enter') verifyPassword()">
+      <button onclick="verifyPassword()">确认</button>
+    </div>
+    <div class="pw-error" id="pwError"></div>
+    <span class="pw-change-link" id="pwChangeLink" onclick="toggleChangePassword()">⚙ 修改密码</span>
+    <div class="pw-change-section" id="pwChangeSection">
+      <div class="form-group">
+        <label class="form-label">当前密码</label>
+        <input class="pw-input" type="password" id="pwOld" placeholder="输入当前密码">
+      </div>
+      <div class="form-group">
+        <label class="form-label">新密码</label>
+        <input class="pw-input" type="password" id="pwNew" placeholder="设置新密码（至少4位）">
+      </div>
+      <div class="form-group">
+        <label class="form-label">确认新密码</label>
+        <input class="pw-input" type="password" id="pwNewConfirm" placeholder="再次输入新密码">
+      </div>
+      <button class="btn-pw-change" onclick="changePassword()">✅ 更新密码</button>
+      <div class="pw-error" id="pwChangeError"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     Admin FAB
+     ============================================ -->
+<button class="admin-fab" id="adminFab" title="后台管理">
+  ⚙️
+  <span class="admin-fab-tooltip">后台管理</span>
+</button>
+
+<!-- ============================================
+     Admin Panel
+     ============================================ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-panel-header">
+      <h3>🎨 后台管理</h3>
+      <button class="admin-close" id="adminClose">✕</button>
+    </div>
+    <div class="admin-panel-body">
+      <!-- Hero Section -->
+      <div class="admin-section">
+        <div class="admin-section-title"><span class="icon">✨</span> 页面标题区</div>
+        <div class="form-group">
+          <label class="form-label">姓名 / 标题</label>
+          <input class="form-input" type="text" data-admin="heroName" placeholder="你的姓名">
+        </div>
+        <div class="form-group">
+          <label class="form-label">职位标签</label>
+          <input class="form-input" type="text" data-admin="heroTagline" placeholder="如：创意总监 & 视觉设计师">
+        </div>
+        <div class="form-group">
+          <label class="form-label">简介文案</label>
+          <textarea class="form-textarea" data-admin="heroSubtitle" placeholder="简短的自我介绍..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">头像上传</label>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <input type="file" accept="image/*" id="avatarUploadInput" style="display:none;">
+            <button class="btn btn-ghost" onclick="document.getElementById('avatarUploadInput').click()" style="font-size:0.8rem;padding:8px 18px;">
+              📷 选择图片
+            </button>
+            <span id="avatarFileName" style="font-size:0.8rem;color:var(--color-text-muted);">未选择</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="admin-section">
+        <div class="admin-section-title"><span class="icon">👤</span> 关于我</div>
+        <div class="form-group">
+          <label class="form-label">板块标题</label>
+          <input class="form-input" type="text" data-admin="aboutTitle" placeholder="关于我">
+        </div>
+        <div class="form-group">
+          <label class="form-label">所在地</label>
+          <input class="form-input" type="text" data-admin="aboutLocation" placeholder="上海，中国">
+        </div>
+        <div class="form-group">
+          <label class="form-label">职位</label>
+          <input class="form-input" type="text" data-admin="aboutRole" placeholder="自由设计师 / 创意顾问">
+        </div>
+        <div class="form-group">
+          <label class="form-label">教育背景</label>
+          <input class="form-input" type="text" data-admin="aboutEdu" placeholder="中央美术学院 · 视觉传达">
+        </div>
+        <div class="form-group">
+          <label class="form-label">个人简介（第一段）</label>
+          <textarea class="form-textarea" data-admin="aboutBio1" placeholder="自我介绍第一段..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">个人简介（第二段）</label>
+          <textarea class="form-textarea" data-admin="aboutBio2" placeholder="自我介绍第二段..."></textarea>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div class="form-group">
+            <label class="form-label">数据 ① 数值</label>
+            <input class="form-input" type="text" data-admin="highlightNum1" placeholder="8+">
+          </div>
+          <div class="form-group">
+            <label class="form-label">数据 ② 数值</label>
+            <input class="form-input" type="text" data-admin="highlightNum2" placeholder="120+">
+          </div>
+          <div class="form-group">
+            <label class="form-label">数据 ③ 数值</label>
+            <input class="form-input" type="text" data-admin="highlightNum3" placeholder="50+">
+          </div>
+          <div class="form-group">
+            <label class="form-label">数据 ① 标签</label>
+            <input class="form-input" type="text" data-admin="highlightLabel1" placeholder="年经验">
+          </div>
+          <div class="form-group">
+            <label class="form-label">数据 ② 标签</label>
+            <input class="form-input" type="text" data-admin="highlightLabel2" placeholder="完成项目">
+          </div>
+          <div class="form-group">
+            <label class="form-label">数据 ③ 标签</label>
+            <input class="form-input" type="text" data-admin="highlightLabel3" placeholder="合作客户">
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Section -->
+      <div class="admin-section">
+        <div class="admin-section-title"><span class="icon">🖼️</span> 作品集管理</div>
+        <div class="form-group">
+          <label class="form-label">板块标题</label>
+          <input class="form-input" type="text" data-admin="portfolioTitle" placeholder="精选作品">
+        </div>
+        <div class="form-group">
+          <label class="form-label">板块描述</label>
+          <input class="form-input" type="text" data-admin="portfolioDesc" placeholder="每个项目都是一次独特的探索...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">作品项目管理（图片 ≤ 3MB / 视频 ≤ 200MB，存储于浏览器数据库）</label>
+          <div class="image-upload-group" id="portfolioImageUploads">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume Section -->
+      <div class="admin-section">
+        <div class="admin-section-title"><span class="icon">📄</span> 简历管理</div>
+        <div class="form-group">
+          <label class="form-label">板块标题</label>
+          <input class="form-input" type="text" data-admin="resumeTitle" placeholder="简历">
+        </div>
+        <div class="form-group">
+          <label class="form-label">描述文案</label>
+          <input class="form-input" type="text" data-admin="resumeDesc" placeholder="点击下方按钮下载我的完整简历 PDF...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">上传 PDF 简历文件</label>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <input type="file" accept="application/pdf" id="pdfUploadInput" style="display:none;">
+            <button class="btn btn-ghost" onclick="document.getElementById('pdfUploadInput').click()" style="font-size:0.8rem;padding:8px 18px;">
+              📁 选择 PDF
+            </button>
+            <span id="pdfFileName" style="font-size:0.8rem;color:var(--color-text-muted);">未选择</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="admin-section">
+        <div class="admin-section-title"><span class="icon">🔗</span> 页脚</div>
+        <div class="form-group">
+          <label class="form-label">页脚文案</label>
+          <input class="form-input" type="text" data-admin="footerText" placeholder="版权信息...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">导航 Logo 文字</label>
+          <input class="form-input" type="text" data-admin="navLogo" placeholder="D.">
+        </div>
+      </div>
+    </div>
+    <div class="admin-panel-footer">
+      <button class="btn-reset" id="btnReset">恢复默认</button>
+      <button class="btn-save" id="btnSave">💾 保存更改</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <div class="lightbox-container">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <div class="lightbox-media-wrap" id="lightboxMedia"></div>
+    <div class="lightbox-info" id="lightboxInfo"></div>
+    <button class="lightbox-nav prev" id="lightboxPrev">◂</button>
+    <button class="lightbox-nav next" id="lightboxNext">▸</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================
+     JavaScript
+     ============================================ -->
+<script>
+(function() {
+  // ────────────────────────────────────────
+  // 1. Default Data
+  // ────────────────────────────────────────
+  const defaults = {
+    navLogo: 'D.',
+    heroName: '张明远',
+    heroTagline: '创意总监 & 视觉设计师',
+    heroSubtitle: '专注于品牌策略、数字产品设计与视觉叙事。相信好的设计不仅是美学的表达，更是连接人与价值的桥梁。',
+    heroAvatar: null,
+    aboutTitle: '关于我',
+    aboutLocation: '上海，中国',
+    aboutRole: '自由设计师 / 创意顾问',
+    aboutEdu: '中央美术学院 · 视觉传达',
+    aboutBio1: '你好，我是张明远 —— 一名常驻上海的创意总监，拥有超过 8 年的品牌设计与数字产品经验。我的工作横跨品牌策略、交互设计与视觉传达，致力于为每一个项目找到其独特的视觉语言。',
+    aboutBio2: '曾与多家知名品牌合作，涵盖科技、时尚与文化领域。我相信设计的力量在于它能够超越语言的边界，在人与品牌之间建立真实而持久的情感连接。',
+    highlightNum1: '8+', highlightLabel1: '年经验',
+    highlightNum2: '120+', highlightLabel2: '完成项目',
+    highlightNum3: '50+', highlightLabel3: '合作客户',
+    portfolioTitle: '精选作品',
+    portfolioDesc: '每个项目都是一次独特的探索，以下是我近期最具代表性的作品。',
+    portfolioItems: [
+      { title: '浪潮 · 海洋纪录片', category: 'Film & Video', desc: '一部关于深海探险的短纪录片，担任导演与后期制作。', image: null },
+      { title: '云端 · SaaS 仪表盘', category: 'Product Design', desc: '面向企业用户的 SaaS 管理后台，追求极致的操作效率与视觉秩序。', image: null },
+      { title: '花舞 · 艺术展览主视觉', category: 'Art Direction', desc: '为当代艺术展设计的主视觉海报与空间引导系统。', image: null },
+      { title: '极光 · 品牌宣传片', category: 'Motion Design', desc: '为北欧品牌拍摄的30秒宣传短片，融合动态图形与实拍。', image: null },
+    ],
+    resumeTitle: '简历',
+    resumeDesc: '点击下方按钮下载我的完整简历 PDF，或直接在线预览。如需更多信息，欢迎随时联系。',
+    resumePdf: null,
+    footerText: '© 2026 张明远 · 保留所有权利'
+  };
+
+  // ────────────────────────────────────────
+  // 2. IndexedDB Storage (supports 200MB+ videos)
+  // ────────────────────────────────────────
+  const DB_NAME = 'PersonalBrandSite';
+  const DB_VERSION = 1;
+  const DATA_KEY = 'siteData';
+
+  function openDB() {
+    return new Promise(function(resolve, reject) {
+      var request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = function(e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains('data')) db.createObjectStore('data');
+        if (!db.objectStoreNames.contains('videos')) db.createObjectStore('videos');
+      };
+      request.onsuccess = function(e) { resolve(e.target.result); };
+      request.onerror = function(e) { reject(e.target.error); };
+    });
+  }
+
+  function dbPut(storeName, key, value) {
+    return openDB().then(function(db) {
+      return new Promise(function(resolve, reject) {
+        var tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).put(value, key);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    });
+  }
+
+  function dbGet(storeName, key) {
+    return openDB().then(function(db) {
+      return new Promise(function(resolve, reject) {
+        var tx = db.transaction(storeName, 'readonly');
+        var req = tx.objectStore(storeName).get(key);
+        req.onsuccess = function() { resolve(req.result); };
+        req.onerror = function() { reject(req.error); };
+      });
+    });
+  }
+
+  function dbDelete(storeName, key) {
+    return openDB().then(function(db) {
+      return new Promise(function(resolve, reject) {
+        var tx = db.transaction(storeName, 'readwrite');
+        tx.objectStore(storeName).delete(key);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    });
+  }
+
+  // ────────────────────────────────────────
+  // 3. Data Load / Save
+  // ────────────────────────────────────────
+  var siteData = null;
+  var videoUrlCache = {};   // index → blob URL
+  var videoBlobCache = {};  // index → Blob (for admin preview)
+
+  function loadData() {
+    return dbGet('data', DATA_KEY).then(function(saved) {
+      var data;
+      if (saved && saved.portfolioItems) {
+        data = saved;
+        // Merge missing keys from defaults
+        Object.keys(defaults).forEach(function(k) {
+          if (!(k in data)) data[k] = defaults[k];
+        });
+      } else {
+        data = JSON.parse(JSON.stringify(defaults));
+      }
+      // Ensure all items have image field
+      data.portfolioItems.forEach(function(item) {
+        if (!('image' in item)) item.image = null;
+      });
+      return data;
+    }).catch(function() {
+      return JSON.parse(JSON.stringify(defaults));
+    });
+  }
+
+  function saveData(data) {
+    // Don't store video blobs in the JSON — they're in IndexedDB separately
+    var clean = JSON.parse(JSON.stringify(data));
+    clean.portfolioItems = clean.portfolioItems.map(function(item) {
+      return { title: item.title, category: item.category, desc: item.desc, image: item.image };
+    });
+    return dbPut('data', DATA_KEY, clean).then(function() { return true; });
+  }
+
+  // ────────────────────────────────────────
+  // 4. Video Blob Storage
+  // ────────────────────────────────────────
+  function videoKey(index) { return 'video_' + index; }
+
+  function saveVideoBlob(index, file) {
+    // Revoke old URL
+    if (videoUrlCache[index]) { URL.revokeObjectURL(videoUrlCache[index]); delete videoUrlCache[index]; }
+    videoBlobCache[index] = file;
+    return dbPut('videos', videoKey(index), file);
+  }
+
+  function loadVideoBlob(index) {
+    return dbGet('videos', videoKey(index)).then(function(blob) {
+      if (blob) {
+        videoBlobCache[index] = blob;
+        if (videoUrlCache[index]) URL.revokeObjectURL(videoUrlCache[index]);
+        videoUrlCache[index] = URL.createObjectURL(blob);
+        return videoUrlCache[index];
+      }
+      return null;
+    });
+  }
+
+  function deleteVideoBlob(index) {
+    if (videoUrlCache[index]) { URL.revokeObjectURL(videoUrlCache[index]); delete videoUrlCache[index]; }
+    delete videoBlobCache[index];
+    return dbDelete('videos', videoKey(index));
+  }
+
+  // Check if a video exists for an index
+  function hasVideoBlob(index) {
+    return !!videoBlobCache[index];
+  }
+
+  // ────────────────────────────────────────
+  // 5. Render Functions
+  // ────────────────────────────────────────
+  function renderAll() {
+    renderTextContent();
+    renderAvatar();
+    renderPortfolio();
+    renderResume();
+    if (adminOverlay.classList.contains('active')) renderPortfolioUploads();
+  }
+
+  function renderTextContent() {
+    document.querySelectorAll('[data-key]').forEach(function(el) {
+      var key = el.getAttribute('data-key');
+      if (siteData[key] !== undefined && typeof siteData[key] === 'string') {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+          el.value = siteData[key];
+        } else {
+          el.textContent = siteData[key];
+        }
+      }
+    });
+    if (siteData.resumePdf) {
+      var blob = base64ToBlob(siteData.resumePdf, 'application/pdf');
+      var url = URL.createObjectURL(blob);
+      document.getElementById('btnDownloadResume').href = url;
+      document.getElementById('btnDownloadResume').setAttribute('data-pdf-url', url);
+    }
+  }
+
+  function renderAvatar() {
+    var img = document.getElementById('heroAvatarImg');
+    if (siteData.heroAvatar) img.src = siteData.heroAvatar;
+  }
+
+  function renderPortfolio() {
+    var grid = document.getElementById('portfolioGrid');
+    grid.innerHTML = siteData.portfolioItems.map(function(item, i) {
+      var mediaHtml = '';
+      if (videoUrlCache[i]) {
+        mediaHtml = '<video src="' + videoUrlCache[i] + '" autoplay muted loop playsinline></video>';
+      } else if (item.image) {
+        mediaHtml = '<img src="' + item.image + '" alt="' + escapeHtml(item.title) + '">';
+      }
+      return '<div class="portfolio-card" onclick="openLightbox(' + i + ')">' +
+        '<div class="portfolio-card-image">' + mediaHtml + '</div>' +
+        '<div class="portfolio-card-body">' +
+          '<div class="portfolio-card-category">' + escapeHtml(item.category) + '</div>' +
+          '<div class="portfolio-card-title">' + escapeHtml(item.title) + '</div>' +
+          '<div class="portfolio-card-desc">' + escapeHtml(item.desc) + '</div>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function renderResume() {
+    var container = document.getElementById('resumePdfContainer');
+    if (siteData.resumePdf) {
+      var blob = base64ToBlob(siteData.resumePdf, 'application/pdf');
+      var url = URL.createObjectURL(blob);
+      container.innerHTML = '<iframe src="' + url + '" title="简历预览"></iframe>';
+      document.getElementById('btnDownloadResume').href = url;
+    } else {
+      if (!document.getElementById('resumePlaceholder')) {
+        container.innerHTML = '<div class="resume-placeholder" id="resumePlaceholder"><div class="resume-placeholder-icon">📋</div><p>通过后台管理上传 PDF 简历<br>即可在此处在线预览</p></div>';
+      }
+    }
+  }
+
+  // Portolio admin panel — editable text + media + add/delete
+  function renderPortfolioUploads() {
+    var container = document.getElementById('portfolioImageUploads');
+    var html = '';
+    siteData.portfolioItems.forEach(function(item, i) {
+      var hasMedia = item.image || hasVideoBlob(i);
+      html += '<div style="border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px;background:var(--color-surface);margin-bottom:12px;">' +
+        // Header row
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+          '<span style="font-weight:600;font-size:0.82rem;color:var(--color-text);">#' + (i + 1) + '</span>' +
+          '<button class="btn btn-ghost" onclick="deletePortfolioCard(' + i + ')" style="font-size:0.7rem;padding:4px 12px;color:#d44;border-color:#d44;">🗑 删除</button>' +
+        '</div>' +
+        // Text fields
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+          '<div><label style="font-size:0.7rem;font-weight:600;color:var(--color-text-soft);">标题</label><input class="form-input" value="' + escapeHtml(item.title) + '" oninput="updatePortfolioItem(' + i + ',\'title\',this.value)" style="padding:7px 10px;font-size:0.82rem;"></div>' +
+          '<div><label style="font-size:0.7rem;font-weight:600;color:var(--color-text-soft);">分类</label><input class="form-input" value="' + escapeHtml(item.category) + '" oninput="updatePortfolioItem(' + i + ',\'category\',this.value)" style="padding:7px 10px;font-size:0.82rem;"></div>' +
+        '</div>' +
+        '<div style="margin-bottom:8px;"><label style="font-size:0.7rem;font-weight:600;color:var(--color-text-soft);">描述</label><textarea class="form-textarea" oninput="updatePortfolioItem(' + i + ',\'desc\',this.value)" style="min-height:50px;padding:7px 10px;font-size:0.8rem;">' + escapeHtml(item.desc) + '</textarea></div>' +
+        // Media preview
+        '<div class="image-upload-item' + (hasMedia ? ' has-image' : '') + '" data-index="' + i + '" onclick="document.getElementById(\'portfolioFileInput-' + i + '\').click()" style="aspect-ratio:16/9;margin-bottom:8px;">' +
+          (hasVideoBlob(i) ? '<video src="' + videoUrlCache[i] + '" muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;"></video>' : '') +
+          (!hasVideoBlob(i) && item.image ? '<img src="' + item.image + '" alt="">' : '') +
+          (!hasMedia ? '<span class="upload-icon">＋</span><span class="upload-label">封面图片</span>' : '') +
+          (hasMedia ? '<button class="clear-image" onclick="event.stopPropagation(); clearPortfolioMedia(' + i + ')">✕</button>' : '') +
+          '<input type="file" accept="image/*" id="portfolioFileInput-' + i + '" style="display:none;" onchange="handlePortfolioImageUpload(' + i + ', this)">' +
+        '</div>' +
+        // Buttons
+        '<div style="display:flex;gap:8px;">' +
+          '<button class="btn btn-ghost" onclick="event.stopPropagation(); document.getElementById(\'portfolioVideoInput-' + i + '\').click()" style="flex:1;font-size:0.72rem;padding:7px 10px;">🎬 上传视频</button>' +
+          (hasVideoBlob(i) ? '<button class="btn btn-ghost" onclick="event.stopPropagation(); clearPortfolioVideoOnly(' + i + ')" style="font-size:0.72rem;padding:7px 10px;color:#d44;border-color:#d44;">✕ 移除视频</button>' : '') +
+          '<input type="file" accept="video/*" id="portfolioVideoInput-' + i + '" style="display:none;" onchange="handlePortfolioVideoUpload(' + i + ', this)">' +
+        '</div>' +
+        (hasVideoBlob(i) ? '<div style="font-size:0.7rem;color:var(--color-accent);margin-top:6px;">✅ 已上传视频</div>' : '') +
+      '</div>';
+    });
+    // Add card button
+    html += '<button class="btn btn-ghost" onclick="addPortfolioCard()" style="width:100%;padding:12px;font-size:0.85rem;border-style:dashed;">＋ 添加新卡片</button>';
+    container.innerHTML = html;
+  }
+
+  // Real-time update portfolio item fields
+  window.updatePortfolioItem = function(index, field, value) {
+    if (siteData.portfolioItems[index]) {
+      siteData.portfolioItems[index][field] = value;
+    }
+  };
+
+  // Add new card
+  window.addPortfolioCard = function() {
+    siteData.portfolioItems.push({ title: '新项目', category: 'Category', desc: '项目描述...', image: null });
+    renderPortfolioUploads();
+  };
+
+  // Delete card
+  window.deletePortfolioCard = function(index) {
+    if (siteData.portfolioItems.length <= 1) { showToast('⚠️ 至少保留 1 张卡片'); return; }
+    if (!confirm('确定删除卡片 #' + (index + 1) + '「' + siteData.portfolioItems[index].title + '」吗？')) return;
+    // Clean up video if exists
+    if (hasVideoBlob(index)) deleteVideoBlob(index);
+    // Shift video indices for cards after the deleted one
+    for (var i = index; i < siteData.portfolioItems.length - 1; i++) {
+      if (videoBlobCache[i + 1]) {
+        videoBlobCache[i] = videoBlobCache[i + 1];
+        videoUrlCache[i] = videoUrlCache[i + 1];
+        saveVideoBlob(i, videoBlobCache[i + 1]);
+      } else {
+        delete videoBlobCache[i];
+        delete videoUrlCache[i];
+        deleteVideoBlob(i);
+      }
+    }
+    // Delete the last video slot
+    var last = siteData.portfolioItems.length - 1;
+    deleteVideoBlob(last);
+    delete videoBlobCache[last];
+    if (videoUrlCache[last]) { URL.revokeObjectURL(videoUrlCache[last]); delete videoUrlCache[last]; }
+    // Remove the item
+    siteData.portfolioItems.splice(index, 1);
+    renderPortfolioUploads();
+  };
+
+  // ────────────────────────────────────────
+  // 6. Utility Functions
+  // ────────────────────────────────────────
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function base64ToBlob(base64, mimeType) {
+    var byteChars = atob(base64.split(',')[1] || base64);
+    var byteArrays = [];
+    for (var offset = 0; offset < byteChars.length; offset += 512) {
+      var slice = byteChars.slice(offset, offset + 512);
+      var byteNumbers = new Array(slice.length);
+      for (var i = 0; i < slice.length; i++) byteNumbers[i] = slice.charCodeAt(i);
+      byteArrays.push(new Uint8Array(byteNumbers));
+    }
+    return new Blob(byteArrays, { type: mimeType });
+  }
+
+  // ────────────────────────────────────────
+  // 7. Password Protection
+  // ────────────────────────────────────────
+  var passwordOverlay = document.getElementById('passwordOverlay');
+  var pwInput = document.getElementById('pwInput');
+  var pwError = document.getElementById('pwError');
+
+  // Default password hash (SHA-256 of "admin123" — change it!)
+  var DEFAULT_PASSWORD_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+
+  function getPasswordHash() {
+    try {
+      return localStorage.getItem('_site_admin_pw_hash') || DEFAULT_PASSWORD_HASH;
+    } catch(e) {
+      return DEFAULT_PASSWORD_HASH;
+    }
+  }
+
+  function setPasswordHash(hash) {
+    try {
+      localStorage.setItem('_site_admin_pw_hash', hash);
+    } catch(e) {}
+  }
+
+  // Pure JavaScript SHA-256 (works everywhere — file://, HTTP, HTTPS)
+  function sha256(message) {
+    function rightRotate(v, n) { return (v >>> n) | (v << (32 - n)); }
+
+    var msgBytes = [];
+    for (var i = 0; i < message.length; i++) {
+      var code = message.charCodeAt(i);
+      if (code < 0x80) msgBytes.push(code);
+      else if (code < 0x800) { msgBytes.push(0xc0 | (code >> 6)); msgBytes.push(0x80 | (code & 0x3f)); }
+      else if (code < 0xd800 || code >= 0xe000) { msgBytes.push(0xe0 | (code >> 12)); msgBytes.push(0x80 | ((code >> 6) & 0x3f)); msgBytes.push(0x80 | (code & 0x3f)); }
+      else { i++; var cp = 0x10000 + ((code & 0x3ff) << 10) + (message.charCodeAt(i) & 0x3ff); msgBytes.push(0xf0 | (cp >> 18)); msgBytes.push(0x80 | ((cp >> 12) & 0x3f)); msgBytes.push(0x80 | ((cp >> 6) & 0x3f)); msgBytes.push(0x80 | (cp & 0x3f)); }
+    }
+
+    var bitLen = msgBytes.length * 8;
+    msgBytes.push(0x80);
+    while ((msgBytes.length + 8) % 64 !== 0) msgBytes.push(0x00);
+
+    // Append 64-bit big-endian length (high 32 bits = 0 for messages under 4GB)
+    msgBytes.push(0, 0, 0, 0);
+    msgBytes.push((bitLen >>> 24) & 0xff);
+    msgBytes.push((bitLen >>> 16) & 0xff);
+    msgBytes.push((bitLen >>> 8) & 0xff);
+    msgBytes.push(bitLen & 0xff);
+
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+
+    for (var chunk = 0; chunk < msgBytes.length; chunk += 64) {
+      var W = new Array(64);
+      for (var t = 0; t < 16; t++) { W[t] = (msgBytes[chunk + t * 4] << 24) | (msgBytes[chunk + t * 4 + 1] << 16) | (msgBytes[chunk + t * 4 + 2] << 8) | msgBytes[chunk + t * 4 + 3]; }
+      for (var t = 16; t < 64; t++) { var s0 = rightRotate(W[t-15], 7) ^ rightRotate(W[t-15], 18) ^ (W[t-15] >>> 3); var s1 = rightRotate(W[t-2], 17) ^ rightRotate(W[t-2], 19) ^ (W[t-2] >>> 10); W[t] = (W[t-16] + s0 + W[t-7] + s1) | 0; }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var t = 0; t < 64; t++) { var S1 = rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25); var ch = (e & f) ^ (~e & g); var temp1 = (h + S1 + ch + K[t] + W[t]) | 0; var S0 = rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22); var maj = (a & b) ^ (a & c) ^ (b & c); var temp2 = (S0 + maj) | 0; h = g; g = f; f = e; e = (d + temp1) | 0; d = c; c = b; b = a; a = (temp1 + temp2) | 0; }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var hex = '';
+    for (var i = 0; i < 8; i++) { var s = (H[i] >>> 0).toString(16); while (s.length < 8) s = '0' + s; hex += s; }
+    return hex;
+  }
+
+  function isAuthenticated() {
+    try {
+      return sessionStorage.getItem('_site_admin_auth') === 'true';
+    } catch(e) {
+      return false;
+    }
+  }
+
+  function setAuthenticated(val) {
+    try {
+      sessionStorage.setItem('_site_admin_auth', val ? 'true' : 'false');
+    } catch(e) {}
+  }
+
+  function verifyPassword() {
+    try {
+      var input = pwInput.value.trim();
+      if (!input) {
+        pwError.textContent = '请输入密码';
+        return;
+      }
+      var inputHash = sha256(input);
+      if (inputHash === getPasswordHash()) {
+        setAuthenticated(true);
+        passwordOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        pwInput.value = '';
+        pwError.textContent = '';
+        // Reset change password form
+        document.getElementById('pwChangeSection').classList.remove('show');
+        document.getElementById('pwChangeError').textContent = '';
+        openAdminPanel();
+      } else {
+        pwError.textContent = '密码错误，请重试';
+        pwInput.select();
+      }
+    } catch (e) {
+      pwError.textContent = '验证出错: ' + e.message;
+      console.error('Password verification error:', e);
+    }
+  }
+  window.verifyPassword = verifyPassword;
+
+  function toggleChangePassword() {
+    var section = document.getElementById('pwChangeSection');
+    section.classList.toggle('show');
+    document.getElementById('pwChangeError').textContent = '';
+    document.getElementById('pwOld').value = '';
+    document.getElementById('pwNew').value = '';
+    document.getElementById('pwNewConfirm').value = '';
+  }
+  window.toggleChangePassword = toggleChangePassword;
+
+  function changePassword() {
+    try {
+      var oldPw = document.getElementById('pwOld').value.trim();
+      var newPw = document.getElementById('pwNew').value.trim();
+      var confirmPw = document.getElementById('pwNewConfirm').value.trim();
+      var errEl = document.getElementById('pwChangeError');
+
+      if (!oldPw) { errEl.textContent = '请输入当前密码'; return; }
+      if (!newPw || newPw.length < 4) { errEl.textContent = '新密码至少需要 4 位字符'; return; }
+      if (newPw !== confirmPw) { errEl.textContent = '两次输入的新密码不一致'; return; }
+
+      var oldHash = sha256(oldPw);
+      if (oldHash !== getPasswordHash()) {
+        errEl.textContent = '当前密码错误';
+        return;
+      }
+
+      var newHash = sha256(newPw);
+      setPasswordHash(newHash);
+      setAuthenticated(true);
+      errEl.textContent = '密码修改成功！';
+      document.getElementById('pwOld').value = '';
+      document.getElementById('pwNew').value = '';
+      document.getElementById('pwNewConfirm').value = '';
+      setTimeout(function() {
+        document.getElementById('pwChangeSection').classList.remove('show');
+        errEl.textContent = '';
+      }, 1500);
+    } catch (e) {
+      document.getElementById('pwChangeError').textContent = '操作失败: ' + e.message;
+    }
+  }
+  window.changePassword = changePassword;
+
+  function openPasswordGate() {
+    document.getElementById('pwDialogTitle').textContent = '需要管理员密码';
+    document.getElementById('pwHint').textContent = '请输入密码以进入后台管理';
+    pwInput.value = '';
+    pwError.textContent = '';
+    document.getElementById('pwChangeSection').classList.remove('show');
+    document.getElementById('pwChangeError').textContent = '';
+    passwordOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function() { pwInput.focus(); }, 300);
+  }
+
+  // Close password overlay on click outside dialog
+  passwordOverlay.addEventListener('click', function(e) {
+    if (e.target === passwordOverlay) {
+      passwordOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && passwordOverlay.classList.contains('active')) {
+      passwordOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ────────────────────────────────────────
+  // 8. Admin Panel Logic
+  // ────────────────────────────────────────
+  var adminOverlay = document.getElementById('adminOverlay');
+  var adminFab = document.getElementById('adminFab');
+  var adminClose = document.getElementById('adminClose');
+
+  function openAdminPanel() {
+    document.querySelectorAll('[data-admin]').forEach(function(el) {
+      var key = el.getAttribute('data-admin');
+      if (siteData[key] !== undefined && typeof siteData[key] === 'string') el.value = siteData[key];
+    });
+    renderPortfolioUploads();
+    document.getElementById('avatarFileName').textContent = siteData.heroAvatar ? '已设置' : '未选择';
+    document.getElementById('pdfFileName').textContent = siteData.resumePdf ? '已上传' : '未选择';
+    adminOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openAdmin() {
+    if (isAuthenticated()) {
+      openAdminPanel();
+    } else {
+      openPasswordGate();
+    }
+  }
+
+  function closeAdmin() {
+    adminOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  adminFab.addEventListener('click', openAdmin);
+  adminClose.addEventListener('click', closeAdmin);
+  adminOverlay.addEventListener('click', function(e) { if (e.target === adminOverlay) closeAdmin(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && adminOverlay.classList.contains('active')) closeAdmin();
+  });
+
+  // ────────────────────────────────────────
+  // 9. Save Handler (async — IndexedDB)
+  // ────────────────────────────────────────
+  document.getElementById('btnSave').addEventListener('click', function() {
+    // Read text form fields
+    document.querySelectorAll('[data-admin]').forEach(function(el) {
+      var key = el.getAttribute('data-admin');
+      siteData[key] = el.value;
+    });
+
+    saveData(siteData).then(function() {
+      renderAll();
+      closeAdmin();
+      showToast('✅ 更改已保存！');
+    }).catch(function() {
+      showToast('⚠️ 保存失败，请重试');
+    });
+  });
+
+  // ────────────────────────────────────────
+  // 10. Reset Handler
+  // ────────────────────────────────────────
+  document.getElementById('btnReset').addEventListener('click', function() {
+    if (!confirm('确定要恢复为默认内容吗？所有自定义修改将被清除，此操作不可撤销。')) return;
+    // Clear all IndexedDB data
+    openDB().then(function(db) {
+      db.transaction('data', 'readwrite').objectStore('data').clear();
+      db.transaction('videos', 'readwrite').objectStore('videos').clear();
+    }).then(function() {
+      // Revoke all video URLs
+      Object.keys(videoUrlCache).forEach(function(k) { URL.revokeObjectURL(videoUrlCache[k]); });
+      videoUrlCache = {};
+      videoBlobCache = {};
+      siteData = JSON.parse(JSON.stringify(defaults));
+      renderAll();
+      closeAdmin();
+      showToast('🔄 已恢复默认设置');
+    });
+  });
+
+  // ────────────────────────────────────────
+  // 11. Upload Handlers
+  // ────────────────────────────────────────
+
+  // Avatar upload
+  document.getElementById('avatarUploadInput').addEventListener('change', function() {
+    var file = this.files[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) { showToast('⚠️ 图片大小不能超过 3MB'); return; }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      siteData.heroAvatar = e.target.result;
+      document.getElementById('avatarFileName').textContent = '✅ 已选择: ' + file.name;
+      document.getElementById('heroAvatarImg').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // PDF upload
+  document.getElementById('pdfUploadInput').addEventListener('change', function() {
+    var file = this.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) { showToast('⚠️ PDF 大小不能超过 10MB'); return; }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      siteData.resumePdf = e.target.result;
+      document.getElementById('pdfFileName').textContent = '✅ 已选择: ' + file.name;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Portfolio image upload
+  window.handlePortfolioImageUpload = function(index, input) {
+    var file = input.files[0];
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) { showToast('⚠️ 图片大小不能超过 3MB'); return; }
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      siteData.portfolioItems[index].image = e.target.result;
+      // Remove video if present (image replaces video)
+      if (hasVideoBlob(index)) {
+        deleteVideoBlob(index);
+        delete videoBlobCache[index];
+        if (videoUrlCache[index]) { URL.revokeObjectURL(videoUrlCache[index]); delete videoUrlCache[index]; }
+      }
+      renderPortfolioUploads();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  // Portfolio video upload (200MB limit, stored as Blob in IndexedDB)
+  window.handlePortfolioVideoUpload = function(index, input) {
+    var file = input.files[0];
+    if (!file) return;
+    if (file.size > 200 * 1024 * 1024) { showToast('⚠️ 视频大小不能超过 200MB'); return; }
+    showToast('⏳ 正在处理视频（' + (file.size / 1024 / 1024).toFixed(1) + 'MB）...');
+
+    // Store as Blob directly in IndexedDB (no base64 bloat)
+    saveVideoBlob(index, file).then(function() {
+      // Clear image (video replaces image)
+      siteData.portfolioItems[index].image = null;
+      return loadVideoBlob(index);
+    }).then(function(url) {
+      renderPortfolioUploads();
+      showToast('✅ 视频已上传！');
+    }).catch(function() {
+      showToast('⚠️ 视频存储失败，可能空间不足，请尝试更小的文件');
+    });
+  };
+
+  // Clear both image and video
+  window.clearPortfolioMedia = function(index) {
+    siteData.portfolioItems[index].image = null;
+    if (hasVideoBlob(index)) {
+      deleteVideoBlob(index);
+      delete videoBlobCache[index];
+      if (videoUrlCache[index]) { URL.revokeObjectURL(videoUrlCache[index]); delete videoUrlCache[index]; }
+    }
+    renderPortfolioUploads();
+    var input = document.getElementById('portfolioFileInput-' + index);
+    if (input) input.value = '';
+  };
+
+  // Clear video only
+  window.clearPortfolioVideoOnly = function(index) {
+    deleteVideoBlob(index);
+    delete videoBlobCache[index];
+    if (videoUrlCache[index]) { URL.revokeObjectURL(videoUrlCache[index]); delete videoUrlCache[index]; }
+    renderPortfolioUploads();
+    var input = document.getElementById('portfolioVideoInput-' + index);
+    if (input) input.value = '';
+  };
+
+  // ────────────────────────────────────────
+  // 12. Lightbox Logic
+  // ────────────────────────────────────────
+  var lightboxOverlay = document.getElementById('lightboxOverlay');
+  var lightboxMedia = document.getElementById('lightboxMedia');
+  var lightboxInfo = document.getElementById('lightboxInfo');
+  var lightboxCounter = document.getElementById('lightboxCounter');
+  var currentLightboxIndex = 0;
+
+  window.openLightbox = function(index) {
+    currentLightboxIndex = index;
+    refreshLightbox();
+    lightboxOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  };
+
+  function closeLightbox() {
+    lightboxOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+    // Pause any playing video
+    var video = lightboxMedia.querySelector('video');
+    if (video) video.pause();
+  }
+
+  function navigateLightbox(dir) {
+    var total = siteData.portfolioItems.length;
+    currentLightboxIndex = (currentLightboxIndex + dir + total) % total;
+    refreshLightbox();
+  }
+
+  function refreshLightbox() {
+    var item = siteData.portfolioItems[currentLightboxIndex];
+    var i = currentLightboxIndex;
+    var total = siteData.portfolioItems.length;
+
+    // Media
+    if (videoUrlCache[i]) {
+      lightboxMedia.innerHTML = '<video src="' + videoUrlCache[i] + '" controls autoplay playsinline></video>';
+    } else if (item.image) {
+      lightboxMedia.innerHTML = '<img src="' + item.image + '" alt="' + escapeHtml(item.title) + '">';
+    } else {
+      lightboxMedia.innerHTML = '<div class="lightbox-placeholder">📂 ' + escapeHtml(item.category) + '</div>';
+    }
+
+    // Info
+    lightboxInfo.innerHTML =
+      '<div class="lb-category">' + escapeHtml(item.category) + '</div>' +
+      '<div class="lb-title">' + escapeHtml(item.title) + '</div>' +
+      '<div class="lb-desc">' + escapeHtml(item.desc) + '</div>';
+
+    // Counter
+    lightboxCounter.textContent = (i + 1) + ' / ' + total;
+  }
+
+  // Close button
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+
+  // Nav buttons
+  document.getElementById('lightboxPrev').addEventListener('click', function() { navigateLightbox(-1); });
+  document.getElementById('lightboxNext').addEventListener('click', function() { navigateLightbox(1); });
+
+  // Click outside to close
+  lightboxOverlay.addEventListener('click', function(e) {
+    if (e.target === lightboxOverlay) closeLightbox();
+  });
+
+  // Keyboard controls
+  document.addEventListener('keydown', function(e) {
+    if (!lightboxOverlay.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+
+  // ────────────────────────────────────────
+  // 13. Toast Notification
+  // ────────────────────────────────────────
+  var toastTimer;
+  function showToast(message) {
+    var toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  }
+
+  // ────────────────────────────────────────
+  // 14. Scroll Effects
+  // ────────────────────────────────────────
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(function(el) { revealObserver.observe(el); });
+
+  // ────────────────────────────────────────
+  // 15. Share Button
+  // ────────────────────────────────────────
+  document.getElementById('btnShare').addEventListener('click', function() {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() {
+        showToast('✅ 链接已复制！发送给好友即可打开');
+      }).catch(function() {
+        showToast('🔗 ' + url);
+      });
+    } else {
+      // Fallback: select the URL text
+      var input = document.createElement('input');
+      input.value = url;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showToast('✅ 链接已复制！发送给好友即可打开');
+    }
+  });
+
+  // ────────────────────────────────────────
+  // 16. Smooth Scroll
+  // ────────────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href === '#') return;
+      var target = document.querySelector(href);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ────────────────────────────────────────
+  // 17. Initialize (async)
+  // ────────────────────────────────────────
+  loadData().then(function(data) {
+    siteData = data;
+    // Load all videos
+    var promises = siteData.portfolioItems.map(function(_, i) {
+      return dbGet('videos', videoKey(i)).then(function(blob) {
+        if (blob) {
+          videoBlobCache[i] = blob;
+          videoUrlCache[i] = URL.createObjectURL(blob);
+        }
+      }).catch(function() {});
+    });
+    return Promise.all(promises).then(function() { return data; });
+  }).then(function() {
+    renderAll();
+    console.log('%c🎨 个人品牌形象站已就绪 %c| %c点击右下角 ⚙️ 进入后台管理',
+      'font-size:1.1em;', '', 'color:#2E7DA6;');
+    console.log('%c💾 数据存储于浏览器 IndexedDB，支持大文件', 'color:#6D8696;');
+  });
+
+})();
+</script>
+
+</body>
+</html>
